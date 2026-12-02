@@ -1,0 +1,453 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⛄</text></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Зимний ребус</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;800;900&display=swap" rel="stylesheet" />
+    <style>
+:root{--bg-1: #1e3a8a;--bg-2: #60a5fa;--card: #ffffff;--ink: #1e293b;--muted: #64748b;--accent: #f97316;--accent-dark: #c2410c;--ice: #e0f2fe;--ice-dark: #7dd3fc;--ok: #16a34a;--bad: #dc2626;font-family: 'Nunito',system-ui,sans-serif;color: var(--ink)}*{box-sizing: border-box}body{margin: 0;min-height: 100vh;background: linear-gradient(180deg,var(--bg-1) 0%,var(--bg-2) 70%,#dbeafe 100%);background-attachment: fixed;overflow-x: hidden}.app{position: relative;z-index: 1;max-width: 720px;margin: 0 auto;padding: 24px 16px 48px;display: flex;flex-direction: column;gap: 16px}.card{background: var(--card);border-radius: 28px;padding: 28px 24px;box-shadow: 0 12px 0 rgba(30,58,138,0.25),0 24px 48px rgba(0,0,0,0.15);text-align: center;animation: pop 0.35s ease-out}
+@keyframes pop{from{transform: scale(0.94);opacity: 0}}.title{font-size: clamp(32px,7vw,48px);font-weight: 900;margin: 8px 0;color: var(--bg-1)}.title--sm{font-size: clamp(26px,5.5vw,36px)}.lead{font-size: 20px;line-height: 1.4;color: var(--muted);margin: 8px 0 20px}.start__hero{font-size: 96px;animation: wobble 2.5s ease-in-out infinite}
+@keyframes wobble{50%{transform: rotate(-6deg) translateY(-6px)}}.rules{background: var(--ice);border-radius: 20px;padding: 16px;margin-bottom: 24px;text-align: left}.rules h2{margin: 0 0 8px;font-size: 22px;text-align: center;color: var(--bg-1)}.rule{display: flex;align-items: center;gap: 14px;padding: 8px 4px}.rule p{margin: 0;font-size: 18px;font-weight: 600}.rule__icon{flex: 0 0 84px;height: 64px;display: grid;place-items: center;background: #fff;border-radius: 16px;font-size: 28px;font-weight: 900}.rule__plus{color: var(--accent);font-size: 40px}.rule__swap{font-size: 22px;color: var(--accent-dark)}.mini-pic{position: relative;font-size: 40px;line-height: 1}.mini-pic .commas--after{font-size: 40px;top: -14px;right: -16px}.btn{font: inherit;font-weight: 800;font-size: 18px;border: none;border-radius: 16px;padding: 12px 20px;cursor: pointer;background: var(--accent);color: #fff;box-shadow: 0 5px 0 var(--accent-dark);transition: transform 0.1s,box-shadow 0.1s}.btn:active:not(:disabled){transform: translateY(4px);box-shadow: 0 1px 0 var(--accent-dark)}.btn:disabled{opacity: 0.45;cursor: default}.btn--big{font-size: 24px;padding: 16px 32px}.btn--ghost{background: #e2e8f0;color: var(--ink);box-shadow: 0 5px 0 #94a3b8}.btn--hint{background: #facc15;color: #713f12;box-shadow: 0 5px 0 #ca8a04}.btn:focus-visible,.tile:focus-visible,.slot:focus-visible{outline: 4px solid #1d4ed8;outline-offset: 3px}.progress{display: flex;justify-content: center;gap: 10px}.progress__dot{width: 48px;height: 48px;border-radius: 50%;display: grid;place-items: center;background: rgba(255,255,255,0.35);color: #fff;font-weight: 900;font-size: 20px;border: 3px solid transparent}.progress__dot.is-current{border-color: #fff;background: rgba(255,255,255,0.55)}.progress__dot.is-done{background: #fff;font-size: 24px}.puzzle__label{margin: 0;font-weight: 800;color: var(--muted);text-transform: uppercase;letter-spacing: 0.08em;font-size: 14px}.rebus{display: flex;align-items: center;justify-content: center;flex-wrap: wrap;gap: 12px 18px;padding: 52px 8px 20px;min-height: 220px}.pic{position: relative;width: 150px;height: 150px;border-radius: 24px;background: var(--ice);border: 4px dashed var(--ice-dark);display: grid;place-items: center}.pic__emoji{font-size: 92px;line-height: 1}.pic__word{position: absolute;bottom: -30px;left: 0;right: 0;font-weight: 900;font-size: 20px;color: var(--accent-dark);opacity: 0;transform: translateY(-6px);transition: 0.3s}.pic__word.is-visible{opacity: 1;transform: none}.commas{position: absolute;font-size: 72px;font-weight: 900;color: var(--bg-1);line-height: 1;letter-spacing: -4px}.commas--after{top: -26px;right: -26px}.commas--before{top: -26px;left: -26px}.swap{position: absolute;top: -46px;left: 50%;transform: translateX(-50%);background: #fff7ed;border: 3px solid var(--accent);color: var(--accent-dark);font-weight: 900;font-size: 22px;padding: 2px 12px;border-radius: 12px;white-space: nowrap}.plus{font-size: 48px;font-weight: 900;color: var(--accent)}.letters{font-size: 64px;font-weight: 900;color: var(--bg-1);letter-spacing: 0.04em}.slots{display: flex;justify-content: center;gap: 8px;margin: 28px 0 20px;flex-wrap: wrap}.slot{width: 56px;height: 64px;border-radius: 14px;border: 3px solid #cbd5e1;background: #f8fafc;font: inherit;font-size: 32px;font-weight: 900;color: var(--bg-1);cursor: pointer}.slot.is-filled{border-color: var(--bg-1);background: #fff}.slots.is-correct .slot{border-color: var(--ok);background: #dcfce7;color: var(--ok);animation: jump 0.4s ease-out}.slots.is-wrong{animation: shake 0.45s}.slots.is-wrong .slot{border-color: var(--bad);background: #fee2e2;color: var(--bad)}
+@keyframes shake{20%,60%{transform: translateX(-10px)}40%,80%{transform: translateX(10px)}}
+@keyframes jump{50%{transform: translateY(-10px)}}.tiles{display: flex;justify-content: center;flex-wrap: wrap;gap: 10px;margin-bottom: 16px}.tile{width: 60px;height: 60px;border-radius: 16px;border: none;background: var(--bg-1);color: #fff;font: inherit;font-size: 30px;font-weight: 900;cursor: pointer;box-shadow: 0 5px 0 #172554;transition: transform 0.1s,box-shadow 0.1s,opacity 0.2s}.tile:active:not(:disabled){transform: translateY(4px);box-shadow: 0 1px 0 #172554}.tile.is-used{opacity: 0.15;cursor: default}.hints{display: flex;flex-direction: column;gap: 8px;margin-bottom: 16px}.hint{margin: 0;background: #fef9c3;border-radius: 14px;padding: 10px 14px;font-size: 18px;font-weight: 700;text-align: left;animation: pop 0.3s ease-out}.actions{display: flex;justify-content: center;gap: 12px;flex-wrap: wrap}.success__prize{font-size: 110px;animation: jump 0.8s ease-in-out infinite}.answer{color: var(--accent)}.snowman{position: relative;width: 240px;height: 240px;margin: 12px auto}.snowman__main{font-size: 180px;line-height: 240px}.snowman__item{position: absolute;font-size: 52px;animation: pop 0.5s ease-out both}.item-0{top: 120px;left: 16px;animation-delay: 0.2s}.item-1{bottom: -8px;right: 0;animation-delay: 0.4s}.item-2{top: 0;left: -24px;animation-delay: 0.6s}.item-3{top: 120px;right: 0;animation-delay: 0.8s}.item-4{top: -8px;right: -12px;animation-delay: 1s}.snow,.burst{position: fixed;inset: 0;pointer-events: none;overflow: hidden}.snow span{position: absolute;top: -20px;color: #fff;animation: fall linear infinite}
+@keyframes fall{to{transform: translateY(110vh) rotate(360deg)}}.burst{z-index: 10}.burst span{position: absolute;top: -40px;animation: confetti 2.6s ease-in forwards}
+@keyframes confetti{to{transform: translate(var(--drift),110vh) rotate(540deg);opacity: 0.6}}
+@media (max-width: 520px){.card{padding: 22px 14px}.pic{width: 112px;height: 112px}.pic__emoji{font-size: 68px}.letters{font-size: 46px}.plus{font-size: 36px}.commas{font-size: 56px;top: -20px;right: -18px}.slot{width: 46px;height: 56px;font-size: 26px}.tile{width: 52px;height: 52px;font-size: 26px}.rule__icon{flex-basis: 68px}.rule p{font-size: 16px}}
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation: none !important;transition: none !important}.snow{display: none}}
+</style>
+  </head>
+  <body>
+    <div class="snow" aria-hidden="true"></div>
+    <main id="app" class="app"></main>
+    <script>
+(() => {
+const puzzles = [
+  {
+    answer: 'ШАРФ',
+    prize: '🧣',
+    parts: [{ pic: '🎈', word: 'ШАР' }, { text: 'Ф' }],
+    hints: [
+      'На картинке — воздушный ШАР.',
+      'Прибавь к слову ШАР букву Ф.',
+    ],
+    fact: 'Шарф греет шею, когда на улице мороз!',
+  },
+  {
+    answer: 'КОНЬКИ',
+    prize: '⛸️',
+    parts: [{ pic: '🐴', word: 'КОНЬ' }, { text: 'КИ' }],
+    hints: [
+      'На картинке — КОНЬ.',
+      'Прибавь к слову КОНЬ буквы КИ.',
+    ],
+    fact: 'На коньках катаются по льду на катке.',
+  },
+  {
+    answer: 'ЁЛКА',
+    prize: '🎄',
+    parts: [{ pic: '🦔', word: 'ЁЖ', commasAfter: 1 }, { text: 'ЛКА' }],
+    hints: [
+      'На картинке — ЁЖ.',
+      'Запятая справа: убери последнюю букву. ЁЖ → Ё.',
+      'Теперь прибавь ЛКА: Ё + ЛКА.',
+    ],
+    fact: 'Ёлку наряжают игрушками к Новому году.',
+  },
+  {
+    answer: 'ШУБА',
+    prize: '🧥',
+    parts: [{ pic: '🦷', word: 'ЗУБ', swap: ['З', 'Ш'] }, { text: 'А' }],
+    hints: [
+      'На картинке — ЗУБ.',
+      'Над картинкой написано З → Ш: поменяй букву З на Ш. ЗУБ → ШУБ.',
+      'Теперь прибавь букву А.',
+    ],
+    fact: 'В тёплой шубе не страшна никакая зима.',
+  },
+  {
+    answer: 'МОРОЗ',
+    prize: '❄️',
+    parts: [{ text: 'МО' }, { pic: '🌹', word: 'РОЗА', commasAfter: 1 }],
+    hints: [
+      'На картинке — РОЗА.',
+      'Запятая справа: убери последнюю букву. РОЗА → РОЗ.',
+      'Сначала идут буквы МО, потом РОЗ.',
+    ],
+    fact: 'Мороз рисует узоры на окнах.',
+  },
+];
+
+const extraLetters = 'АБВГДЕИКЛМНОПРСТУЯ';
+
+const app = document.getElementById('app');
+
+const state = {
+  index: 0,
+  solved: [],
+  hintStep: 0,
+  tiles: [],
+  slots: [],
+  locked: false,
+};
+
+let audio;
+function beep(notes) {
+  try {
+    audio ??= new AudioContext();
+    let t = audio.currentTime;
+    for (const [freq, dur] of notes) {
+      const osc = audio.createOscillator();
+      const gain = audio.createGain();
+      osc.type = 'triangle';
+      osc.frequency.value = freq;
+      gain.gain.setValueAtTime(0.18, t);
+      gain.gain.exponentialRampToValueAtTime(0.001, t + dur);
+      osc.connect(gain).connect(audio.destination);
+      osc.start(t);
+      osc.stop(t + dur);
+      t += dur * 0.8;
+    }
+  } catch {
+    /* sound is optional */
+  }
+}
+const sounds = {
+  tap: () => beep([[660, 0.08]]),
+  win: () => beep([[523, 0.15], [659, 0.15], [784, 0.15], [1047, 0.3]]),
+  oops: () => beep([[300, 0.15], [220, 0.25]]),
+};
+
+function shuffle(arr) {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function makeTiles(answer) {
+  const pool = extraLetters.split('').filter((l) => !answer.includes(l));
+  const extras = shuffle(pool).slice(0, 3);
+  return shuffle([...answer.split(''), ...extras]).map((letter, id) => ({ id, letter, used: false }));
+}
+
+function el(tag, attrs = {}, children = []) {
+  const node = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) {
+    if (v == null) continue;
+    if (k === 'class') node.className = v;
+    else if (k.startsWith('on')) node.addEventListener(k.slice(2), v);
+    else node.setAttribute(k, v);
+  }
+  for (const c of [].concat(children)) {
+    if (c == null || c === false) continue;
+    node.append(c instanceof Node ? c : document.createTextNode(c));
+  }
+  return node;
+}
+
+function progress() {
+  return el(
+    'div',
+    { class: 'progress', 'aria-label': `Ребус ${state.index + 1} из ${puzzles.length}` },
+    puzzles.map((p, i) =>
+      el(
+        'span',
+        {
+          class:
+            'progress__dot' +
+            (state.solved.includes(i) ? ' is-done' : '') +
+            (i === state.index ? ' is-current' : ''),
+        },
+        state.solved.includes(i) ? p.prize : String(i + 1),
+      ),
+    ),
+  );
+}
+
+function renderStart() {
+  app.replaceChildren(
+    el('section', { class: 'card start' }, [
+      el('div', { class: 'start__hero', 'aria-hidden': 'true' }, '⛄'),
+      el('h1', { class: 'title' }, 'Зимний ребус'),
+      el(
+        'p',
+        { class: 'lead' },
+        'Разгадай 5 ребусов и собери снеговику всё, что нужно для зимней прогулки!',
+      ),
+      el('div', { class: 'rules' }, [
+        el('h2', {}, 'Как читать ребус'),
+        rule(ruleDemo('🐱'), 'Назови, что нарисовано на картинке.'),
+        rule(el('span', { class: 'rule__plus' }, '+'), 'Буквы рядом с картинкой прибавляй к слову.'),
+        rule(
+          ruleDemo('🐱', 1),
+          'Запятая справа — убери последнюю букву. Сколько запятых — столько букв.',
+        ),
+        rule(el('span', { class: 'rule__swap' }, 'К → Р'), 'Стрелка — поменяй одну букву на другую.'),
+      ]),
+      el('button', { class: 'btn btn--big', onclick: () => startGame() }, 'Начать игру ▶'),
+    ]),
+  );
+}
+
+function ruleDemo(emoji, commas = 0) {
+  return el('span', { class: 'mini-pic' }, [
+    emoji,
+    commas ? el('span', { class: 'commas commas--after' }, ','.repeat(commas)) : null,
+  ]);
+}
+
+function rule(icon, text) {
+  return el('div', { class: 'rule' }, [el('div', { class: 'rule__icon' }, icon), el('p', {}, text)]);
+}
+
+function startGame() {
+  state.index = 0;
+  state.solved = [];
+  loadPuzzle();
+}
+
+function loadPuzzle() {
+  const p = puzzles[state.index];
+  state.hintStep = 0;
+  state.tiles = makeTiles(p.answer);
+  state.slots = Array(p.answer.length).fill(null);
+  state.locked = false;
+  renderPuzzle();
+}
+
+function renderRebus(p) {
+  const showWord = state.hintStep >= 1;
+  const items = [];
+  p.parts.forEach((part, i) => {
+    if (i > 0) items.push(el('span', { class: 'plus', 'aria-hidden': 'true' }, '+'));
+    if (part.text) {
+      items.push(el('span', { class: 'letters' }, part.text));
+      return;
+    }
+    items.push(
+      el('div', { class: 'pic' }, [
+        part.swap
+          ? el('span', { class: 'swap' }, `${part.swap[0]} → ${part.swap[1]}`)
+          : null,
+        part.commasBefore
+          ? el('span', { class: 'commas commas--before' }, ','.repeat(part.commasBefore))
+          : null,
+        el('span', { class: 'pic__emoji', role: 'img', 'aria-label': 'картинка' }, part.pic),
+        part.commasAfter
+          ? el('span', { class: 'commas commas--after' }, ','.repeat(part.commasAfter))
+          : null,
+        el('span', { class: 'pic__word' + (showWord ? ' is-visible' : '') }, part.word),
+      ]),
+    );
+  });
+  return el('div', { class: 'rebus' }, items);
+}
+
+function renderPuzzle() {
+  const p = puzzles[state.index];
+  const hints = p.hints.slice(0, state.hintStep);
+  const canHint = state.hintStep < p.hints.length;
+
+  app.replaceChildren(
+    progress(),
+    el('section', { class: 'card puzzle' }, [
+      el('p', { class: 'puzzle__label' }, `Ребус ${state.index + 1} из ${puzzles.length}`),
+      renderRebus(p),
+      el(
+        'div',
+        { class: 'slots', id: 'slots' },
+        state.slots.map((tileId, i) =>
+          el(
+            'button',
+            {
+              class: 'slot' + (tileId != null ? ' is-filled' : ''),
+              'aria-label': tileId != null ? `Убрать букву ${state.tiles[tileId].letter}` : `Пустая клетка ${i + 1}`,
+              onclick: () => removeFromSlot(i),
+            },
+            tileId != null ? state.tiles[tileId].letter : '',
+          ),
+        ),
+      ),
+      el(
+        'div',
+        { class: 'tiles' },
+        state.tiles.map((t) =>
+          el(
+            'button',
+            {
+              class: 'tile' + (t.used ? ' is-used' : ''),
+              disabled: t.used ? 'disabled' : null,
+              onclick: () => placeTile(t.id),
+            },
+            t.letter,
+          ),
+        ),
+      ),
+      el('div', { class: 'hints', 'aria-live': 'polite' }, hints.map((h) => el('p', { class: 'hint' }, ['💡 ', h]))),
+      el('div', { class: 'actions' }, [
+        el(
+          'button',
+          { class: 'btn btn--ghost', onclick: clearSlots, disabled: state.slots.every((s) => s == null) ? 'disabled' : null },
+          '↺ Стереть',
+        ),
+        el(
+          'button',
+          { class: 'btn btn--hint', onclick: showHint, disabled: canHint ? null : 'disabled' },
+          canHint ? '💡 Подсказка' : 'Подсказок больше нет',
+        ),
+      ]),
+    ]),
+  );
+}
+
+function placeTile(id) {
+  if (state.locked) return;
+  const slot = state.slots.indexOf(null);
+  if (slot === -1) return;
+  sounds.tap();
+  state.slots[slot] = id;
+  state.tiles[id].used = true;
+  renderPuzzle();
+  if (!state.slots.includes(null)) check();
+}
+
+function removeFromSlot(i) {
+  if (state.locked || state.slots[i] == null) return;
+  state.tiles[state.slots[i]].used = false;
+  state.slots[i] = null;
+  renderPuzzle();
+}
+
+function clearSlots() {
+  if (state.locked) return;
+  state.slots = state.slots.map(() => null);
+  state.tiles.forEach((t) => (t.used = false));
+  renderPuzzle();
+}
+
+function showHint() {
+  state.hintStep++;
+  renderPuzzle();
+}
+
+function check() {
+  const p = puzzles[state.index];
+  const guess = state.slots.map((id) => state.tiles[id].letter).join('');
+  state.locked = true;
+  if (guess === p.answer) {
+    sounds.win();
+    state.solved.push(state.index);
+    setTimeout(renderSuccess, 500);
+    document.getElementById('slots').classList.add('is-correct');
+  } else {
+    sounds.oops();
+    const slots = document.getElementById('slots');
+    slots.classList.add('is-wrong');
+    setTimeout(() => {
+      state.locked = false;
+      clearSlots();
+    }, 900);
+  }
+}
+
+function renderSuccess() {
+  const p = puzzles[state.index];
+  const last = state.index === puzzles.length - 1;
+  burst();
+  app.replaceChildren(
+    progress(),
+    el('section', { class: 'card success' }, [
+      el('div', { class: 'success__prize', 'aria-hidden': 'true' }, p.prize),
+      el('h2', { class: 'title title--sm' }, ['Молодец! Это ', el('span', { class: 'answer' }, p.answer)]),
+      el('p', { class: 'lead' }, p.fact),
+      el(
+        'button',
+        {
+          class: 'btn btn--big',
+          onclick: () => {
+            if (last) renderFinal();
+            else {
+              state.index++;
+              loadPuzzle();
+            }
+          },
+        },
+        last ? 'Посмотреть снеговика ⛄' : 'Следующий ребус ▶',
+      ),
+    ]),
+  );
+}
+
+function renderFinal() {
+  burst(80);
+  app.replaceChildren(
+    el('section', { class: 'card final' }, [
+      el('h1', { class: 'title' }, 'Ура! Все ребусы разгаданы!'),
+      el('div', { class: 'snowman', 'aria-hidden': 'true' }, [
+        el('span', { class: 'snowman__main' }, '⛄'),
+        ...puzzles.map((p, i) => el('span', { class: `snowman__item item-${i}` }, p.prize)),
+      ]),
+      el('p', { class: 'lead' }, [
+        'Снеговик готов к прогулке: у него есть ',
+        puzzles.map((p) => p.answer.toLowerCase()).slice(0, -1).join(', '),
+        ', а на улице — настоящий ',
+        el('b', {}, 'мороз'),
+        '!',
+      ]),
+      el('button', { class: 'btn btn--big', onclick: startGame }, 'Сыграть ещё раз ↺'),
+    ]),
+  );
+}
+
+function burst(count = 40) {
+  const layer = el('div', { class: 'burst', 'aria-hidden': 'true' });
+  const symbols = ['❄️', '⭐', '✨', '🎉', '❄'];
+  for (let i = 0; i < count; i++) {
+    const s = el('span', {}, symbols[i % symbols.length]);
+    s.style.left = `${Math.random() * 100}%`;
+    s.style.animationDelay = `${Math.random() * 0.6}s`;
+    s.style.fontSize = `${16 + Math.random() * 22}px`;
+    s.style.setProperty('--drift', `${(Math.random() - 0.5) * 160}px`);
+    layer.append(s);
+  }
+  document.body.append(layer);
+  setTimeout(() => layer.remove(), 3200);
+}
+
+function makeSnow() {
+  const snow = document.querySelector('.snow');
+  for (let i = 0; i < 40; i++) {
+    const f = el('span', {}, '❄');
+    f.style.left = `${Math.random() * 100}%`;
+    f.style.animationDuration = `${8 + Math.random() * 10}s`;
+    f.style.animationDelay = `${-Math.random() * 18}s`;
+    f.style.fontSize = `${8 + Math.random() * 14}px`;
+    f.style.opacity = `${0.3 + Math.random() * 0.5}`;
+    snow.append(f);
+  }
+}
+
+document.addEventListener('keydown', (e) => {
+  if (!app.querySelector('.puzzle')) return;
+  if (e.key === 'Backspace') {
+    const last = state.slots.map((s) => s != null).lastIndexOf(true);
+    if (last >= 0) removeFromSlot(last);
+    return;
+  }
+  const key = e.key.toUpperCase();
+  const tile = state.tiles.find((t) => !t.used && t.letter === key);
+  if (tile) placeTile(tile.id);
+});
+
+makeSnow();
+renderStart();
+})();
+    </script>
+  </body>
+</html>
